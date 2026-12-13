@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Windows 12 模拟器</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- 锁屏 -->
+<div id="lockScreen" class="lock-screen">
+  <div class="lock-time">
+    <div id="lockClock">00:00</div>
+    <div id="lockDate">星期一, 1月1日</div>
+  </div>
+  <div class="lock-hint">点击屏幕或按任意键解锁</div>
+</div>
+
+<!-- 桌面 -->
+<div id="desktop" class="desktop hidden">
+  <div id="desktopIcons" class="desktop-icons"></div>
+
+  <!-- 右键菜单 -->
+  <div id="contextMenu" class="context-menu hidden"></div>
+
+  <!-- 开始菜单 -->
+  <div id="startMenu" class="start-menu hidden">
+    <div class="start-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="startSearch" placeholder="搜索应用、设置和文档" />
+    </div>
+    <div class="start-section-label">已固定</div>
+    <div id="pinnedApps" class="pinned-apps"></div>
+    <div class="start-section-label">推荐项目</div>
+    <div id="recommendedItems" class="recommended-items"></div>
+    <div class="start-footer">
+      <div class="user-chip">
+        <div class="user-avatar">U</div>
+        <span>用户</span>
+      </div>
+      <div class="power-buttons">
+        <button class="power-btn" data-action="sleep" title="睡眠">🌙</button>
+        <button class="power-btn" data-action="restart" title="重启">🔄</button>
+        <button class="power-btn" data-action="shutdown" title="关机">⏻</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 窗口容器 -->
+  <div id="windowArea"></div>
+
+  <!-- 任务栏 -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button id="startBtn" class="task-icon start-btn" title="开始">
+        <svg viewBox="0 0 24 24" class="win-logo"><path fill="currentColor" d="M3 5.5L10.5 4.5V11.5H3V5.5ZM11.5 4.35L21 3V11.5H11.5V4.35ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.65V12.5Z"/></svg>
+      </button>
+      <button class="task-icon" data-app="search" title="搜索">🔍</button>
+      <button class="task-icon" data-app="explorer" title="文件资源管理器">📁</button>
+      <button class="task-icon" data-app="edge" title="Edge 浏览器">🌐</button>
+      <button class="task-icon" data-app="store" title="应用商店">🛍️</button>
+    </div>
+    <div id="runningApps" class="taskbar-center"></div>
+    <div class="taskbar-right">
+      <div class="tray-icons">
+        <span class="tray-item" title="网络">📶</span>
+        <span class="tray-item" title="音量">🔊</span>
+        <span class="tray-item" title="电池">🔋</span>
+      </div>
+      <div class="clock">
+        <div id="taskClock">00:00</div>
+        <div id="taskDate">1/1/2026</div>
+      </div>
+      <button class="task-icon show-desktop" title="显示桌面" id="showDesktopBtn">▮</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
